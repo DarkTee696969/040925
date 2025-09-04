@@ -18,3 +18,11 @@ model Student {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+model User {
+  id        String   @id @default(uuid())     // Primary Key แบบ UUID
+  username  String   @unique                 // ต้องไม่ซ้ำ
+  password  String                            // เก็บรหัสผ่านแบบ hash เท่านั้น
+  role      String   @default("user")         // ใช้สำหรับ RBAC เช่น "user" หรือ "admin"
+  createdAt DateTime @default(now())          // เวลาเริ่มสร้าง
+  updatedAt DateTime @updatedAt               // เวลาแก้ไขล่าสุด
+}
